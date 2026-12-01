@@ -81,7 +81,7 @@ test.describe('Critical: Auth Page', () => {
     await page.waitForLoadState('networkidle')
 
     const emailInput = page.locator('input[type="email"]').first()
-    await emailInput.fill('roger@mueller.ro')
+    await emailInput.fill('sign-in-probe@example.com')
 
     const submitBtn = page.locator('button[type="submit"]').first()
     await expect(submitBtn).toBeVisible()
