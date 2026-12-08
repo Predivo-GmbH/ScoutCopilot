@@ -213,6 +213,9 @@ export function LoginPage() {
           )}
           <OtpInput onComplete={handleVerifyCode} disabled={loading} />
           {loading && <p className="text-center text-sm text-on-surface-variant">{t('auth.verifying')}</p>}
+          {/* The email-step widget unmounted with its form and its token was spent on the first
+              send, so the resend needs a widget of its own (same ref + setter) to mint a fresh one. */}
+          <TurnstileWidget ref={codeTurnstileRef} onToken={setCodeToken} />
           <ResendTimer onResend={handleResend} />
           <p className="text-center text-xs text-on-surface-variant">
             {t('auth.didntReceiveCode')}{' '}
