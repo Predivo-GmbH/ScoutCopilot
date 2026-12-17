@@ -210,6 +210,9 @@ export function SignupPage() {
             {loading && (
               <p className="text-center text-sm text-on-surface-variant">{t('auth.verifying')}</p>
             )}
+            {/* The email-step widget unmounted with its form and its token was spent on the first
+                send, so the resend needs a widget of its own (same ref + setter) to mint a fresh one. */}
+            <TurnstileWidget ref={turnstileRef} onToken={setCaptchaToken} />
             <ResendTimer onResend={handleResend} />
           </div>
 
